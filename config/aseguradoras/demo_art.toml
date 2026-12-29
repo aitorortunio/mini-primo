@@ -1,0 +1,30 @@
+# Reglas de negocio de esta aseguradora. Otra aseguradora = otro archivo.
+
+[aseguradora]
+id = "demo_art"
+nombre = "Demo ART"
+
+[cartera]
+capitas_min = 1
+capitas_max = 10
+
+[plan_de_pago]
+cuotas_min = 2
+cuotas_max = 6
+cuotas_sin_interes = 3        # hasta esta cantidad, sin interés
+tasa_mensual = 0.03           # simple, sobre la deuda original por TODAS las cuotas
+cuota_minima = 20000
+deuda_maxima = 2000000        # por encima: escalar, no ofrecer plan
+dias_primera_cuota = 7        # las siguientes vencen cada mes
+
+[promesa]
+dias_max = 7
+
+[comprobante]
+tolerancia = 0.005            # 0,5%
+antiguedad_max_dias = 30
+max_fotos_ilegibles = 2       # a la segunda se escala
+
+[cobro]                       # cuenta a la que tienen que transferir (ficticia)
+titular = "Demo ART S.A."
+cbu = "9990001800000000012345"

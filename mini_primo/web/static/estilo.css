@@ -1,0 +1,47 @@
+:root { --verde: #0b6b58; --borde: #d9dedc; --suave: #5b6763; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.45 system-ui, sans-serif; color: #17211e; background: #f5f7f6; }
+nav { display: flex; gap: 1.25rem; padding: .75rem 1.25rem; background: var(--verde); color: #fff; }
+nav a { color: #fff; }
+main { max-width: 1100px; margin: 0 auto; padding: 1.25rem; }
+h1 { font-size: 1.4rem; margin: .25rem 0; } h2 { font-size: 1.1rem; } h3 { font-size: .9rem; color: var(--suave); }
+.suave, small { color: var(--suave); }
+.tabla { overflow-x: auto; background: #fff; border: 1px solid var(--borde); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .5rem .75rem; text-align: left; border-bottom: 1px solid var(--borde); }
+th { font-size: .85rem; color: var(--suave); } .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+button { padding: .45rem .9rem; border: 1px solid var(--verde); border-radius: 6px; background: var(--verde); color: #fff; font: inherit; cursor: pointer; }
+button:disabled { opacity: .5; cursor: wait; }
+button.secundario { background: #fff; color: var(--verde); }
+.motivo { padding: .1rem .5rem; border-radius: 4px; background: #fde7c7; color: #6b3f00; font-size: .85rem; white-space: nowrap; }
+.aviso { padding: .75rem; background: #fff; border: 1px solid var(--borde); border-radius: 8px; }
+.barra { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; max-width: 460px; margin: 0 auto .75rem; }
+.telefono { display: flex; flex-direction: column; max-width: 460px; height: min(680px, calc(100vh - 190px)); min-height: 380px; margin: 0 auto; border: 1px solid var(--borde); border-radius: 14px; overflow: hidden; background: #ece5dd; }
+.telefono header { padding: .7rem 1rem; background: var(--verde); color: #fff; font-weight: 600; }
+.telefono header small { display: block; color: #d5ebe5; font-weight: 400; }
+#mensajes { flex: 1; overflow-y: auto; padding: .75rem; display: flex; flex-direction: column; gap: .5rem; }
+.charla { display: flex; flex-direction: column; gap: .5rem; padding: .75rem; background: #ece5dd; border-radius: 8px; }
+.burbuja { max-width: 82%; padding: .45rem .65rem; border-radius: 8px; background: #fff; align-self: flex-start; white-space: pre-wrap; overflow-wrap: anywhere; }
+.telefono .asegurado { align-self: flex-end; background: #d9fdd3; }
+.charla .agente, .charla .operador { align-self: flex-end; background: #d9fdd3; }
+.burbuja.operador { background: #dbe9ff; }
+.charla .burbuja { white-space: normal; }
+.burbuja small { display: block; font-size: .75rem; }
+.burbuja img { display: block; max-width: 100%; max-height: 260px; border-radius: 6px; margin-bottom: .25rem; }
+.burbuja time { display: block; text-align: right; font-size: .7rem; color: var(--suave); }
+#envio { display: flex; gap: .5rem; padding: .6rem; background: #f0f2f1; align-items: center; }
+#envio input[type=text] { flex: 1; min-width: 0; padding: .55rem .75rem; border: 1px solid var(--borde); border-radius: 18px; font: inherit; }
+.adjuntar { cursor: pointer; font-size: 1.25rem; } .adjuntar input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.adjuntar:focus-within { outline: 2px solid var(--verde); border-radius: 4px; }
+#error { margin: 0; padding: .5rem .75rem; background: #fde2e0; color: #7a1a12; }
+.columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 1.25rem; }
+.respuesta { margin-top: .75rem; } textarea { width: 100%; padding: .5rem; font: inherit; border: 1px solid var(--borde); border-radius: 6px; }
+.paso { background: #fff; border: 1px solid var(--borde); border-left: 4px solid #7a8b86; border-radius: 6px; margin: .35rem 0; padding: .4rem .6rem; }
+.paso.herramienta { border-left-color: var(--verde); } .paso.error { border-left-color: #b3261e; }
+pre { overflow-x: auto; font-size: .8rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0; }
+.tarjeta { padding: .9rem 1rem; background: #fff; border: 1px solid var(--borde); border-radius: 8px; }
+.tarjeta strong { display: block; font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.tarjeta.principal { border-left: 4px solid var(--verde); }
+.nowrap { white-space: nowrap; }
+.burbuja .texto { white-space: pre-wrap; }  /* respeta los saltos de línea del mensaje */

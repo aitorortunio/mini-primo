@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block titulo %}Métricas{% endblock %}
+{% block contenido %}
+<h1>Métricas</h1>
+<p class="suave">Sobre las {{ m.conversaciones }} conversaciones en las que el asegurado escribió algo.</p>
+
+<div class="tarjetas">
+  <div class="tarjeta principal">
+    <small>Resueltas sin una persona</small>
+    <strong>{{ m.pct_automaticas if m.pct_automaticas is not none else "–" }}{% if m.pct_automaticas is not none %} %{% endif %}</strong>
+    <small>{{ m.automaticas }} de {{ m.conversaciones }} no escalaron</small>
+  </div>
+  <div class="tarjeta principal">
+    <small>Recuperado (pago informado)</small>
+    <strong>{{ m.informado | pesos }}</strong>
+    <small>Comprobantes validados; falta confirmar la acreditación</small>
+  </div>
+  <div class="tarjeta">
+    <small>En planes vigentes</small>
+    <strong>{{ m.en_planes | pesos }}</strong>
+    <small>Cuotas todavía no pagadas</small>
+  </div>
+  <div class="tarjeta">
+    <small>Prometido</small>
+    <strong>{{ m.prometido | pesos }}</strong>
+    <small>Promesas de contratos que todavía deben</small>
+  </div>
+</div>
+
+<h2>Escalamientos por motivo ({{ m.escalamientos }})</h2>
+<div class="tabla"><table>
+  <thead><tr><th>Motivo</th><th class="num">Total</th><th class="num">Pendientes</th></tr></thead>
+  <tbody>
+  {% for e in m.por_motivo %}
+    <tr><td><span class="motivo">{{ e.motivo }}</span></td>
+      <td class="num">{{ e.total }}</td><td class="num">{{ e.pendientes }}</td></tr>
+  {% else %}<tr><td colspan="3">Todavía no hubo escalamientos.</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+
+<h2>Operación</h2>
+<div class="tarjetas">
+  <div class="tarjeta">
+    <small>Costo de IA por conversación</small>
+    <strong>{% if m.costo_por_conversacion is not none %}US$ {{ "%.3f" | format(m.costo_por_conversacion) }}{% else %}–{% endif %}</strong>
+    <small>Aproximado, según los tokens registrados</small>
+  </div>
+  <div class="tarjeta">
+    <small>Tiempo de respuesta por mensaje</small>
+    <strong>{% if m.latencia.promedio_s is not none %}{{ m.latencia.promedio_s }} s{% else %}–{% endif %}</strong>
+    <small>{% if m.latencia.p90_s is not none %}El 90 % responde en menos de {{ m.latencia.p90_s }} s{% endif %}</small>
+  </div>
+</div>
+{% endblock %}

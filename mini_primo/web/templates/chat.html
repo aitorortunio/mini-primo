@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titulo %}Chat · {{ conv.razon_social }}{% endblock %}
+{% block contenido %}
+<div class="barra">
+  <span class="suave">Sos <strong>{{ conv.razon_social }}</strong> · contrato {{ conv.nro_contrato }} · CUIT {{ conv.cuit }}</span>
+  <form method="post" action="{{ url_for('abrir_chat', contrato_id=conv.contrato_id) }}">
+    <input type="hidden" name="nueva" value="1"><button class="secundario">Nueva conversación</button>
+  </form>
+</div>
+<section class="telefono" data-url="{{ url_for('ver_conversacion', conversacion_id=conv.id) }}">
+  <header>{{ nombre }} <small id="estado"></small></header>
+  <div id="mensajes" aria-live="polite"></div>
+  <p id="error" role="alert" hidden></p>
+  <form id="envio">
+    <label class="adjuntar" title="Adjuntar foto">📎<input type="file" name="foto" accept="image/jpeg,image/png,image/webp" aria-label="Adjuntar foto"></label>
+    <input type="text" name="texto" maxlength="2000" placeholder="Escribí un mensaje" aria-label="Mensaje" autocomplete="off" autofocus>
+    <button>Enviar</button>
+  </form>
+</section>
+<script src="{{ url_for('static', filename='chat.js') }}"></script>
+{% endblock %}

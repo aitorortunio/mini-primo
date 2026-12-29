@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: primo
+      POSTGRES_PASSWORD: primo        # solo desarrollo local
+      POSTGRES_DB: mini_primo
+    ports:
+      - "127.0.0.1:5432:5432"         # accesible solo desde esta máquina
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U primo -d mini_primo"]
+      interval: 2s
+      retries: 20
+
+volumes:
+  pgdata:

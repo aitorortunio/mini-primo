@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Cartera de {{ nombre }}</h1>
+<p class="suave">Datos sintéticos. Elegí un contrato para chatear como si fueras el asegurado.</p>
+<div class="tabla"><table>
+  <thead><tr><th>Contrato</th><th>Asegurado</th><th>CUIT</th><th class="num">Cápitas</th><th class="num">Deuda</th><th></th></tr></thead>
+  <tbody>
+  {% for c in contratos %}
+    <tr>
+      <td>{{ c.nro_contrato }}</td><td>{{ c.razon_social }}</td><td>{{ c.cuit }}</td>
+      <td class="num">{{ c.capitas }}</td><td class="num">{{ c.deuda | pesos }}</td>
+      <td><form method="post" action="{{ url_for('abrir_chat', contrato_id=c.id) }}"><button>Chatear</button></form></td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6">No hay contratos. Corré la ingesta primero.</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

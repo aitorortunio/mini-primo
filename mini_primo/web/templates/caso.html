@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block titulo %}Caso · {{ conv.razon_social }}{% endblock %}
+{% block contenido %}
+<h1>{{ conv.razon_social }}</h1>
+<p class="suave">Contrato {{ conv.nro_contrato }} · CUIT {{ conv.cuit }} · atiende: {{ conv.estado }}</p>
+{% if escalamiento %}<p class="aviso"><span class="motivo">{{ escalamiento.motivo }}</span> {{ escalamiento.resumen }}</p>{% endif %}
+<div class="columnas">
+  <section>
+    <h2>Conversación</h2>
+    <div class="charla">
+    {% for m in mensajes %}
+      <div class="burbuja {{ m.rol }}"><small>{{ m.rol }}</small>
+        {% if m.foto %}<a href="{{ url_for('foto', nombre=m.foto) }}"><img src="{{ url_for('foto', nombre=m.foto) }}" alt="Foto del asegurado"></a>{% endif %}
+        <span class="texto">{{ m.texto or "" }}</span><time>{{ m.hora }}</time></div>
+    {% endfor %}
+    </div>
+    {% if conv.estado == "humano" %}
+    <form method="post" class="respuesta">
+      <textarea name="texto" rows="3" maxlength="2000" aria-label="Respuesta" placeholder="Respondele al asegurado"></textarea>
+      <button name="accion" value="responder">Responder</button>
+      <button name="accion" value="resolver" class="secundario">Resolver y devolver al bot</button>
+    </form>
+    {% endif %}
+  </section>
+  <section>
+    <h2>Pasos del agente</h2>
+    {% for p in pasos %}
+    {% if loop.changed(p.mensaje_id) %}<h3>Turno del mensaje {{ p.mensaje_id }}</h3>{% endif %}
+    <details class="paso {{ p.tipo }}">
+      <summary>{{ p.nro_paso }}. {{ p.tipo }}{% if p.herramienta %} · {{ p.herramienta }}{% endif %}
+        <small>{{ p.duracion_ms }} ms{% if p.tokens_entrada is not none %} · {{ p.tokens_entrada }} → {{ p.tokens_salida }} tokens{% endif %}</small></summary>
+      <pre>{{ {"entrada": p.entrada, "salida": p.salida} | tojson(indent=2) }}</pre>
+    </details>
+    {% else %}<p class="suave">El agente todavía no actuó.</p>{% endfor %}
+  </section>
+</div>
+{% endblock %}

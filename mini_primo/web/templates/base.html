@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}mini-primo{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+  {% block cabeza %}{% endblock %}
+</head>
+<body>
+  <nav><strong>mini-primo</strong>
+    <a href="{{ url_for('inicio') }}">Contratos</a>
+    <a href="{{ url_for('operador') }}">Operador</a>
+    <a href="{{ url_for('metricas') }}">Métricas</a>
+  </nav>
+  <main>{% block contenido %}{% endblock %}</main>
+</body>
+</html>

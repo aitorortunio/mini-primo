@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block titulo %}Operador{% endblock %}
+{% block cabeza %}<meta http-equiv="refresh" content="10">{% endblock %}
+{% macro tabla(casos, vacio) %}
+<div class="tabla"><table>
+  <thead><tr><th>Fecha</th><th>Asegurado</th><th>Motivo</th><th>Resumen</th></tr></thead>
+  <tbody>
+  {% for e in casos %}
+    <tr><td class="nowrap">{{ e.creado }}</td>
+      <td><a href="{{ url_for('caso', conversacion_id=e.conversacion_id) }}">{{ e.razon_social }}</a>
+        <br><small>{{ e.nro_contrato }}</small></td>
+      <td><span class="motivo">{{ e.motivo }}</span></td><td>{{ e.resumen }}</td></tr>
+  {% else %}<tr><td colspan="4">{{ vacio }}</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+{% endmacro %}
+{% block contenido %}
+<h1>Cola de revisión ({{ pendientes | length }})</h1>
+{{ tabla(pendientes, "No hay casos pendientes.") }}
+<h2>Resueltos</h2>
+{{ tabla(resueltos, "Todavía no hay casos resueltos.") }}
+{% endblock %}
